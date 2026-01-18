@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>AI Đánh Lừa Não Người</title>
+<style>
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 30px;
+  font-size: 42px;
+}
+
+#screen {
+  margin-top: 90px;
+  font-size: 110px;
+  font-weight: bold;
+  transition: transform 0.1s;
+}
+
+.red { color: #e74c3c; }
+.yellow { color: #f1c40f; }
+.green { color: #2ecc71; }
+.purple { color: #9b59b6; }
+.brown { color: #8e5a2a; }
+.blue { color: #3498db; }
+.gray { color: #95a5a6; }
+
+#rules {
+  font-size: 26px;
+  margin-top: 50px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 50px;
+  font-size: 26px;
+  padding: 14px 40px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🤖 AI ĐÁNH LỪA NÃO NGƯỜI</h1>
+
+<div id="screen">SẴN SÀNG?</div>
+
+<div id="rules">
+  🔴 ĐỎ → NGỒI<br>
+  🟡 VÀNG → ĐỨNG<br>
+  🟢 XANH → GIƠ TAY<br><br>
+  🟣🟤🔵⚪ MÀU KHÁC → ĐỨNG IM<br>
+  ❌ KHÔNG TIN CHỮ – CHỈ TIN MÀU
+</div>
+
+<button onclick="startGame()">▶ CHƠI</button>
+
+<script>
+/* =========================
+   PRNG – LCG
+   ========================= */
+let seed = Date.now() % 4294967296;
+function rand() {
+  seed = (1664525 * seed + 1013904223) % 4294967296;
+  return seed / 4294967296;
+}
+
+/* =========================
+   DATA
+   ========================= */
+const words = ["NGỒI", "ĐỨNG", "GIƠ TAY"];
+const colors = [
+  "red","yellow","green",
+  "purple","brown","blue","gray"
+];
+
+let speed = 2200;
+let round = 0;
+let playing = false;
+
+/* =========================
+   GAME LOOP
+   ========================= */
+function nextRound() {
+  if (!playing) return;
+
+  round++;
+
+  const word = words[Math.floor(rand() * words.length)];
+  const color = colors[Math.floor(rand() * colors.length)];
+
+  const el = document.getElementById("screen");
+  el.innerText = word;
+  el.className = color;
+
+  el.style.transform = "scale(1.12)";
+  setTimeout(() => el.style.transform = "scale(1)", 120);
+
+  // tăng tốc dần → càng chơi càng loạn
+  if (speed > 600) speed -= 90;
+
+  setTimeout(nextRound, speed);
+}
+
+/* =========================
+   START
+   ========================= */
+function startGame() {
+  playing = true;
+  round = 0;
+  speed = 2200;
+
+  document.getElementById("rules").style.display = "none";
+  document.querySelector("button").style.display = "none";
+
+  setTimeout(nextRound, 1000);
+}
+</script>
+
+</body>
+</html>
